@@ -1,0 +1,1010 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   LOKALY DESIGN SYSTEM — index.css
+   ============================================================ */
+
+/* ─────────────────────────────────────────────────────────────
+   0. CSS CUSTOM PROPERTIES
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --color-bg-base:     #FAF8F5;
+  --color-bg-surface:  #FFFFFF;
+  --color-bg-elevated: #F5F2EE;
+  --color-border:      #E8E3DC;
+  --color-text-hi:     #1A1714;
+  --color-text-lo:     #6B6560;
+  --color-accent:      #F97B4B;
+  --color-accent-dim:  rgba(249, 123, 75, 0.15);
+  --color-green:       #22C55E;
+  --color-green-dim:   rgba(34, 197, 94, 0.15);
+  --shadow-xs:  0 1px 2px rgba(0,0,0,.06);
+  --shadow-sm:  0 2px 6px rgba(0,0,0,.08);
+  --shadow-md:  0 6px 20px rgba(0,0,0,.10);
+  --shadow-lg:  0 16px 40px rgba(0,0,0,.12);
+}
+
+html.dark {
+  --color-bg-base:     #1C1C1C;
+  --color-bg-surface:  #252525;
+  --color-bg-elevated: #2F2F2F;
+  --color-bg-overlay:  #3A3A3A;
+  --color-border:      #3A3A3A;
+  --color-text-hi:     #F0EDE8;
+  --color-text-lo:     #8A8480;
+  --color-accent:      #F97B4B;
+  --color-accent-dim:  rgba(249, 123, 75, 0.20);
+  --color-green:       #4ADE80;
+  --color-green-dim:   rgba(74, 222, 128, 0.12);
+  --shadow-xs:  0 1px 2px rgba(0,0,0,.35);
+  --shadow-sm:  0 2px 6px rgba(0,0,0,.40);
+  --shadow-md:  0 6px 20px rgba(0,0,0,.50);
+  --shadow-lg:  0 16px 40px rgba(0,0,0,.60);
+  color-scheme: dark;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. GLOBAL BODY
+   ───────────────────────────────────────────────────────────── */
+html.dark body {
+  background-color: var(--color-bg-base) !important;
+  background-image: none !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. BACKGROUND SURFACE OVERRIDES
+   ───────────────────────────────────────────────────────────── */
+html.dark .bg-white,
+html.dark [class~="bg-white"] {
+  background-color: var(--color-bg-surface) !important;
+}
+
+html.dark .bg-gray-50,    html.dark .bg-gray-100,    html.dark .bg-gray-200,
+html.dark .bg-slate-50,   html.dark .bg-slate-100,   html.dark .bg-slate-200,
+html.dark .bg-neutral-50, html.dark .bg-neutral-100, html.dark .bg-neutral-200,
+html.dark .bg-zinc-50,    html.dark .bg-zinc-100,    html.dark .bg-zinc-200,
+html.dark .bg-stone-50,   html.dark .bg-stone-100,   html.dark .bg-stone-200 {
+  background-color: var(--color-bg-surface) !important;
+}
+
+html.dark [class*="bg-cream"],
+html.dark [class*="bg-bone"],
+html.dark [class*="bg-warm-white"],
+html.dark [class*="bg-off-white"] {
+  background-color: var(--color-bg-surface) !important;
+}
+
+html.dark .bg-teal-50,
+html.dark .bg-blue-50,
+html.dark .bg-amber-50,
+html.dark .bg-rose-50,
+html.dark .bg-purple-50,
+html.dark .bg-indigo-50,
+html.dark .bg-green-50,
+html.dark .bg-emerald-50 {
+  background-color: var(--color-bg-elevated) !important;
+}
+
+html.dark [class*="bg-peach"],
+html.dark [class*="bg-mint"],
+html.dark [class*="bg-lavender"],
+html.dark [class*="bg-butter"],
+html.dark [class*="bg-pastel"] {
+  background-color: var(--color-bg-elevated) !important;
+}
+
+html.dark [style*="background-color: #FAF8F5"],
+html.dark [style*="background-color:#FAF8F5"],
+html.dark [style*="background: #FAF8F5"],
+html.dark [style*="background:#FAF8F5"],
+html.dark [style*="background-color: #fff"],
+html.dark [style*="background-color:#fff"],
+html.dark [style*="background-color: white"],
+html.dark [style*="background-color:white"] {
+  background-color: var(--color-bg-surface) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. TYPOGRAPHY
+   ───────────────────────────────────────────────────────────── */
+html.dark .text-gray-400, html.dark .text-gray-500,
+html.dark .text-gray-600, html.dark .text-gray-700,
+html.dark .text-slate-400, html.dark .text-slate-500,
+html.dark .text-slate-600, html.dark .text-slate-700,
+html.dark .text-neutral-400, html.dark .text-neutral-500,
+html.dark .text-neutral-600, html.dark .text-neutral-700,
+html.dark .text-zinc-400, html.dark .text-zinc-500,
+html.dark .text-zinc-600, html.dark .text-zinc-700,
+html.dark .text-stone-400, html.dark .text-stone-500,
+html.dark .text-stone-600, html.dark .text-stone-700,
+html.dark [class*="text-muted"],
+html.dark [class*="text-mauve"],
+html.dark [class*="text-secondary"] {
+  color: var(--color-text-lo) !important;
+}
+
+html.dark .text-gray-900, html.dark .text-gray-800,
+html.dark .text-neutral-900, html.dark .text-neutral-800,
+html.dark .text-zinc-900, html.dark .text-zinc-800,
+html.dark .text-black,
+html.dark [class*="text-ink"],
+html.dark [class*="text-foreground"] {
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="text-accent"],
+html.dark [class*="text-orange"],
+html.dark [class*="text-coral"] {
+  color: var(--color-accent) !important;
+}
+
+html.dark .text-green-500, html.dark .text-green-600,
+html.dark .text-emerald-500, html.dark .text-emerald-600,
+html.dark [class*="text-green"],
+html.dark [class*="text-emerald"] {
+  color: var(--color-green) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. SVG / ICONS
+   ───────────────────────────────────────────────────────────── */
+html.dark nav svg,
+html.dark header svg {
+  color: inherit;
+}
+
+html.dark svg[fill="#000000"],
+html.dark svg[fill="#1A1714"],
+html.dark svg[fill="#1a1714"] {
+  fill: var(--color-text-hi) !important;
+}
+
+html.dark footer svg {
+  color: var(--color-text-hi);
+  stroke: var(--color-text-hi);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. NAVBAR / HEADER
+   ───────────────────────────────────────────────────────────── */
+html.dark nav,
+html.dark header,
+html.dark [class*="navbar"],
+html.dark [class*="topbar"] {
+  background-color: var(--color-bg-surface) !important;
+  border-bottom-color: var(--color-border) !important;
+}
+
+/* Cart / bag icon → white in dark mode */
+html.dark nav [class*="cart"],
+html.dark nav [class*="Cart"],
+html.dark nav [class*="bag"],
+html.dark nav [class*="Bag"],
+html.dark header [class*="cart"],
+html.dark header [class*="Cart"],
+html.dark header [class*="bag"],
+html.dark header [class*="Bag"] {
+  color: var(--color-text-hi) !important;
+}
+html.dark nav [class*="cart"] svg,
+html.dark nav [class*="Cart"] svg,
+html.dark nav [class*="bag"] svg,
+html.dark nav [class*="Bag"] svg,
+html.dark header [class*="cart"] svg,
+html.dark header [class*="Cart"] svg,
+html.dark header [class*="bag"] svg,
+html.dark header [class*="Bag"] svg {
+  color: var(--color-text-hi) !important;
+  stroke: var(--color-text-hi) !important;
+  fill: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FIX A — SEARCH BAR: Force dark background in dark mode.
+   The wrapper div AND the input both need to be dark so the
+   search bar looks clearly dark, not light grey.
+   ───────────────────────────────────────────────────────────── */
+html.dark nav input[type="text"],
+html.dark nav input[type="search"],
+html.dark header input[type="text"],
+html.dark header input[type="search"],
+html.dark [class*="navbar"] input,
+html.dark [class*="topbar"] input,
+html.dark [class*="search-bar"] input,
+html.dark [class*="searchBar"] input,
+html.dark [class*="search-input"],
+html.dark [class*="searchInput"] {
+  background-color: #1C1C1C !important;
+  color: var(--color-text-hi) !important;
+  border: 1px solid #3A3A3A !important;
+  caret-color: var(--color-text-hi) !important;
+}
+
+html.dark nav input::placeholder,
+html.dark header input::placeholder,
+html.dark [class*="search-input"]::placeholder,
+html.dark [class*="searchInput"]::placeholder {
+  color: var(--color-text-lo) !important;
+  opacity: 1 !important;
+}
+
+/* Search wrapper/container background → also dark */
+html.dark [class*="search-wrapper"],
+html.dark [class*="searchWrapper"],
+html.dark [class*="search-container"],
+html.dark [class*="searchContainer"] {
+  background-color: #1C1C1C !important;
+  border: 1px solid #3A3A3A !important;
+}
+
+/* Also target any rounded div that wraps the search input in nav */
+html.dark nav [class*="rounded"] input,
+html.dark header [class*="rounded"] input {
+  background-color: #1C1C1C !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark nav [class*="rounded"]:has(input),
+html.dark header [class*="rounded"]:has(input) {
+  background-color: #1C1C1C !important;
+  border: 1px solid #3A3A3A !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. CARDS
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="card"],
+html.dark [class*="Card"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.dark main [class*="rounded-lg"],
+html.dark main [class*="rounded-xl"],
+html.dark main [class*="rounded-2xl"],
+html.dark main [class*="rounded-3xl"],
+html.dark section [class*="rounded-lg"],
+html.dark section [class*="rounded-xl"],
+html.dark section [class*="rounded-2xl"],
+html.dark section [class*="rounded-3xl"],
+html.dark article [class*="rounded-lg"],
+html.dark article [class*="rounded-xl"],
+html.dark article [class*="rounded-2xl"],
+html.dark article [class*="rounded-3xl"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. FORMS / INPUTS
+   ───────────────────────────────────────────────────────────── */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: var(--color-bg-elevated) !important;
+  color: var(--color-text-hi) !important;
+  border-color: var(--color-border) !important;
+  caret-color: var(--color-text-hi) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: var(--color-text-lo) !important;
+  opacity: 1 !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: var(--color-accent) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px var(--color-accent-dim) !important;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"],
+html.dark input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. BUTTONS
+   ───────────────────────────────────────────────────────────── */
+html.dark button.border,
+html.dark button[class*="border-"]:not([class*="bg-"]),
+html.dark button[class*="outline"],
+html.dark button[class*="ghost"] {
+  background-color: transparent !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark button[class*="bg-accent"],
+html.dark button[class*="bg-orange"],
+html.dark button[class*="bg-coral"] {
+  background-color: var(--color-accent) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+html.dark button.bg-gray-900,
+html.dark button[class*="bg-neutral-900"],
+html.dark button[class*="bg-ink"],
+html.dark button[class*="bg-zinc-900"],
+html.dark button[class*="bg-gray-800"],
+html.dark button[class*="bg-neutral-800"],
+html.dark a[class*="bg-gray-900"],
+html.dark a[class*="bg-neutral-900"],
+html.dark a[class*="bg-ink"],
+html.dark [class*="btn-primary"]:not([class*="bg-accent"]):not([class*="bg-orange"]) {
+  background-color: var(--color-text-hi) !important;
+  color: var(--color-bg-base) !important;
+  border-color: transparent !important;
+}
+
+html.dark button[class*="bg-indigo"],
+html.dark button[class*="bg-violet"],
+html.dark button[class*="bg-purple"],
+html.dark a[class*="bg-indigo"],
+html.dark a[class*="bg-violet"],
+html.dark a[class*="bg-purple"] {
+  background-color: var(--color-text-hi) !important;
+  color: var(--color-bg-base) !important;
+  border-color: transparent !important;
+}
+
+html.dark [class*="login-btn"],
+html.dark [class*="loginBtn"],
+html.dark [class*="sign-in"],
+html.dark [class*="signIn"],
+html.dark nav button[class*="bg-"],
+html.dark header button[class*="bg-"] {
+  background-color: var(--color-text-hi) !important;
+  color: var(--color-bg-base) !important;
+  border-color: transparent !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. BADGES / PILLS / STATUS TAGS
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="badge"],
+html.dark [class*="Badge"],
+html.dark [class*="pill"]:not(input),
+html.dark [class*="Pill"],
+html.dark [class*="chip"],
+html.dark [class*="tag"]:not(input) {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="available"],
+html.dark [class*="Available"],
+html.dark [class*="status-green"],
+html.dark [class*="online"] {
+  color: var(--color-green) !important;
+  background-color: var(--color-green-dim) !important;
+  border-color: transparent !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10. DIVIDERS / BORDERS / HR
+   ───────────────────────────────────────────────────────────── */
+html.dark hr {
+  border-color: var(--color-border) !important;
+}
+
+html.dark [class*="divider"],
+html.dark [class*="separator"] {
+  background-color: var(--color-border) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.dark .border,
+html.dark .border-t,
+html.dark .border-b,
+html.dark .border-l,
+html.dark .border-r {
+  border-color: var(--color-border) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. DROPDOWN / POPOVER / MENU
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="dropdown"] > [class*="menu"],
+html.dark [class*="dropdown"] > ul,
+html.dark [class*="popover"],
+html.dark [role="listbox"],
+html.dark [role="menu"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [role="option"],
+html.dark [role="menuitem"] {
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [role="option"]:hover,
+html.dark [role="menuitem"]:hover {
+  background-color: var(--color-bg-elevated) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   12. MODAL / DIALOG / DRAWER
+   ───────────────────────────────────────────────────────────── */
+html.dark [role="dialog"],
+html.dark [class*="modal"],
+html.dark [class*="Modal"],
+html.dark [class*="dialog"],
+html.dark [class*="Dialog"],
+html.dark [class*="drawer"],
+html.dark [class*="sheet"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="backdrop"],
+html.dark [class*="overlay"]:not([class*="text-"]):not([class*="bg-"]) {
+  background-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13. LIVE PAGE
+   ───────────────────────────────────────────────────────────── */
+html.dark main,
+html.dark [class*="main-content"],
+html.dark [class*="mainContent"],
+html.dark [class*="page-content"],
+html.dark [class*="pageContent"],
+html.dark [id*="main"],
+html.dark [id*="content"] {
+  background-color: var(--color-bg-base) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="live"],
+html.dark [class*="Live"],
+html.dark [class*="stream"],
+html.dark [class*="Stream"] {
+  background-color: var(--color-bg-surface) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="video"],
+html.dark [class*="Video"],
+html.dark [class*="player"],
+html.dark [class*="Player"] {
+  background-color: #000000 !important;
+  border-color: var(--color-border) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   14. AR TRY-ON PAGE
+   ───────────────────────────────────────────────────────────── */
+html.dark video {
+  background-color: var(--color-bg-elevated) !important;
+}
+
+html.dark [class*="frame-item"],
+html.dark [class*="frameItem"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="frame-item"][class*="active"],
+html.dark [class*="frameItem"][class*="active"],
+html.dark [class*="frame-item"][class*="selected"],
+html.dark [class*="frameItem"][class*="selected"] {
+  background-color: var(--color-text-hi) !important;
+  color: var(--color-bg-base) !important;
+  border-color: var(--color-text-hi) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   15. VOICE SHOP PAGE
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="mic"],
+html.dark [class*="microphone"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="notice"],
+html.dark [class*="info-bar"],
+html.dark [class*="privacy"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-lo) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   16. HOME — DECORATIVE ORB / BLUR ELEMENTS
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="orb"],
+html.dark [class*="glow"],
+html.dark [class*="blob"] {
+  opacity: 0.35 !important;
+}
+
+html.dark [class*="steps"],
+html.dark [class*="how-it-works"],
+html.dark [class*="howItWorks"],
+html.dark [class*="journey"] {
+  background-color: var(--color-bg-base) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   17. LEADERBOARD PAGE
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="empty-state"],
+html.dark [class*="emptyState"],
+html.dark [class*="no-data"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-lo) !important;
+}
+
+html.dark [class*="segment"] button {
+  background-color: transparent !important;
+  color: var(--color-text-lo) !important;
+}
+
+html.dark [class*="segment"] button[class*="active"],
+html.dark [class*="segment"] button[aria-selected="true"] {
+  background-color: var(--color-bg-surface) !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   18. FOOTER
+   ───────────────────────────────────────────────────────────── */
+html.dark footer {
+  background-color: #141414 !important;
+  border-top-color: var(--color-border) !important;
+}
+
+html.dark footer p,
+html.dark footer span,
+html.dark footer li,
+html.dark footer a,
+html.dark footer label {
+  color: var(--color-text-lo) !important;
+}
+
+html.dark footer h1, html.dark footer h2,
+html.dark footer h3, html.dark footer h4,
+html.dark footer h5, html.dark footer h6 {
+  color: var(--color-text-hi) !important;
+}
+
+html.dark footer a:hover {
+  color: var(--color-accent) !important;
+}
+
+html.dark footer [class*="rounded-full"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.dark footer svg {
+  color: var(--color-text-hi) !important;
+  stroke: var(--color-text-hi) !important;
+  fill: none !important;
+}
+
+html.dark footer [class*="copyright"] {
+  color: var(--color-text-lo) !important;
+  border-top-color: var(--color-border) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   19. TOAST / ALERTS
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="toast"],
+html.dark [class*="snackbar"],
+html.dark [class*="notification"],
+html.dark [role="alert"] {
+  background-color: var(--color-bg-overlay) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   20. SKELETONS / SPINNERS
+   ───────────────────────────────────────────────────────────── */
+html.dark [class*="skeleton"],
+html.dark [class*="shimmer"] {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-elevated) 25%,
+    var(--color-bg-overlay)  50%,
+    var(--color-bg-elevated) 75%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: lokaly-shimmer 1.5s infinite !important;
+}
+
+@keyframes lokaly-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+html.dark [class*="spinner"] {
+  border-color: var(--color-border) !important;
+  border-top-color: var(--color-accent) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   21. SCROLLBAR
+   ───────────────────────────────────────────────────────────── */
+html.dark ::-webkit-scrollbar       { width: 5px; height: 5px; }
+html.dark ::-webkit-scrollbar-track { background: var(--color-bg-base); }
+html.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-bg-overlay);
+  border-radius: 99px;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-lo);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   22. SELECTION + FOCUS
+   ───────────────────────────────────────────────────────────── */
+html.dark ::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-text-hi);
+}
+
+html.dark :focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   23. GOOGLE TRANSLATE / A11Y WIDGET
+   ───────────────────────────────────────────────────────────── */
+.skiptranslate iframe.goog-te-banner-frame,
+iframe.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb:hover,
+.VIpgJd-ZVi9od-ORHb:focus,
+.a11y-widget,
+.a11y-widget:hover,
+.a11y-widget:focus {
+  opacity: 1 !important;
+  filter: none !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.a11y-widget {
+  background-color: #252525;
+  color: #F0EDE8;
+  border: 1px solid #3A3A3A;
+  box-shadow: 0 4px 24px -10px rgba(0,0,0,.4);
+  transition: transform 150ms ease;
+}
+
+html.dark .a11y-widget {
+  background-color: #F0EDE8;
+  color: #1C1C1C;
+  border-color: #3A3A3A;
+}
+
+.a11y-widget:hover {
+  transform: translateY(-1px);
+}
+
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-text-highlight {
+  display: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   24. FEATURE CARD ICON WRAPPERS — PASTEL TINT RESTORE
+   These appear AFTER section 2 overrides so they win via
+   cascade. Using plain class selectors (not [class*=]) so
+   specificity is identical but order wins.
+   ───────────────────────────────────────────────────────────── */
+
+/* Generic fallback */
+html.dark [class*="icon-wrap"],
+html.dark [class*="iconWrap"],
+html.dark [class*="icon-box"],
+html.dark [class*="iconBox"],
+html.dark [class*="icon-bg"],
+html.dark [class*="iconBg"],
+html.dark [class*="feature-icon"],
+html.dark [class*="featureIcon"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+}
+html.dark [class*="icon-wrap"] svg,
+html.dark [class*="iconWrap"] svg,
+html.dark [class*="icon-box"] svg,
+html.dark [class*="iconBox"] svg,
+html.dark [class*="icon-bg"] svg,
+html.dark [class*="iconBg"] svg,
+html.dark [class*="feature-icon"] svg,
+html.dark [class*="featureIcon"] svg {
+  color: var(--color-accent) !important;
+  stroke: var(--color-accent) !important;
+}
+
+/* Live selling → rose/coral */
+html.dark .bg-rose-100,
+html.dark .bg-red-100,
+html.dark .bg-pink-100 {
+  background-color: rgba(249, 123, 75, 0.18) !important;
+}
+html.dark .bg-rose-100 svg,
+html.dark .bg-red-100 svg,
+html.dark .bg-pink-100 svg {
+  color: #F97B4B !important;
+  stroke: #F97B4B !important;
+}
+
+/* Trust Graph → teal */
+html.dark .bg-teal-100,
+html.dark .bg-cyan-100 {
+  background-color: rgba(74, 222, 128, 0.18) !important;
+}
+html.dark .bg-teal-100 svg,
+html.dark .bg-cyan-100 svg {
+  color: #4ADE80 !important;
+  stroke: #4ADE80 !important;
+}
+
+/* Community Coins icon → amber/yellow */
+html.dark .bg-amber-100,
+html.dark .bg-yellow-100 {
+  background-color: rgba(251, 191, 36, 0.20) !important;
+}
+html.dark .bg-amber-100 svg,
+html.dark .bg-yellow-100 svg {
+  color: #FBBF24 !important;
+  stroke: #FBBF24 !important;
+}
+
+/* AI Personal Shopper → purple */
+html.dark .bg-purple-100,
+html.dark .bg-violet-100 {
+  background-color: rgba(167, 139, 250, 0.18) !important;
+}
+html.dark .bg-purple-100 svg,
+html.dark .bg-violet-100 svg {
+  color: #A78BFA !important;
+  stroke: #A78BFA !important;
+}
+
+/* Hyperlocal → orange */
+html.dark .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.18) !important;
+}
+html.dark .bg-orange-100 svg {
+  color: #FB923C !important;
+  stroke: #FB923C !important;
+}
+
+/* Vernacular first → emerald */
+html.dark .bg-emerald-100,
+html.dark .bg-green-100 {
+  background-color: rgba(74, 222, 128, 0.18) !important;
+}
+html.dark .bg-emerald-100 svg,
+html.dark .bg-green-100 svg {
+  color: #4ADE80 !important;
+  stroke: #4ADE80 !important;
+}
+
+/* Blue */
+html.dark .bg-blue-100,
+html.dark .bg-sky-100 {
+  background-color: rgba(96, 165, 250, 0.18) !important;
+}
+html.dark .bg-blue-100 svg,
+html.dark .bg-sky-100 svg {
+  color: #60A5FA !important;
+  stroke: #60A5FA !important;
+}
+
+/* Indigo */
+html.dark .bg-indigo-100 {
+  background-color: rgba(129, 140, 248, 0.18) !important;
+}
+html.dark .bg-indigo-100 svg {
+  color: #818CF8 !important;
+  stroke: #818CF8 !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   25. COMMUNITY COINS PAGE — BALANCE CARD TEXT FIX
+   ─────────────────────────────────────────────────────────────
+   PROBLEM: The yellow/amber gradient card keeps its light
+   background in dark mode (intentional). But ALL text inside
+   inherits --color-text-hi (#F0EDE8 cream-white) which is
+   invisible on a light yellow background.
+
+   SOLUTION: We use a CSS filter-based detection approach:
+   Any element that has a background matching the amber/yellow
+   gradient palette gets its text forced to dark ink #1A1714.
+
+   We target via:
+   1. Tailwind gradient utility classes (from-amber, from-yellow,
+      to-amber, to-yellow, via-amber, via-yellow, bg-gradient)
+   2. Common component class name patterns (coinCard, walletCard)
+   3. Inline style attribute substring matching for the known
+      hex values used in the gradient (#FEF3C7, #FDE68A, #FFF7ED,
+      #FFFBEB, #FEF9C3 — all common Tailwind amber/yellow shades)
+
+   The `color` override on the container + `*` child wildcard
+   ensures ALL descendants (p, span, h1-h6, label, div) get
+   dark text regardless of what Tailwind utility they carry.
+   ───────────────────────────────────────────────────────────── */
+
+/* — Tailwind gradient class patterns — */
+html.dark [class*="from-amber"],
+html.dark [class*="from-yellow"],
+html.dark [class*="from-orange"],
+html.dark [class*="to-amber"],
+html.dark [class*="to-yellow"],
+html.dark [class*="via-amber"],
+html.dark [class*="via-yellow"] {
+  color: #1A1714 !important;
+}
+
+html.dark [class*="from-amber"] *,
+html.dark [class*="from-yellow"] *,
+html.dark [class*="from-orange"] *,
+html.dark [class*="to-amber"] *,
+html.dark [class*="to-yellow"] *,
+html.dark [class*="via-amber"] *,
+html.dark [class*="via-yellow"] * {
+  color: #1A1714 !important;
+}
+
+html.dark [class*="from-amber"] svg,
+html.dark [class*="from-yellow"] svg,
+html.dark [class*="from-orange"] svg,
+html.dark [class*="to-amber"] svg,
+html.dark [class*="to-yellow"] svg,
+html.dark [class*="via-amber"] svg,
+html.dark [class*="via-yellow"] svg {
+  color: #92400E !important;
+  stroke: #92400E !important;
+  fill: none !important;
+}
+
+/* — Inline style gradient hex detection — */
+/* Tailwind amber-100 = #FEF3C7, amber-200 = #FDE68A,
+   orange-50 = #FFF7ED, yellow-50 = #FEFCE8, yellow-100 = #FEF9C3 */
+html.dark [style*="#FEF3C7"],
+html.dark [style*="#FDE68A"],
+html.dark [style*="#FFF7ED"],
+html.dark [style*="#FEFCE8"],
+html.dark [style*="#FEF9C3"],
+html.dark [style*="FEF3C7"],
+html.dark [style*="FDE68A"],
+html.dark [style*="amber"],
+html.dark [style*="yellow"] {
+  color: #1A1714 !important;
+}
+
+html.dark [style*="#FEF3C7"] *,
+html.dark [style*="#FDE68A"] *,
+html.dark [style*="#FFF7ED"] *,
+html.dark [style*="#FEFCE8"] *,
+html.dark [style*="#FEF9C3"] *,
+html.dark [style*="FEF3C7"] *,
+html.dark [style*="FDE68A"] *,
+html.dark [style*="amber"] *,
+html.dark [style*="yellow"] * {
+  color: #1A1714 !important;
+}
+
+/* — Component class name patterns — */
+html.dark [class*="coin-card"],
+html.dark [class*="coinCard"],
+html.dark [class*="balance-card"],
+html.dark [class*="balanceCard"],
+html.dark [class*="wallet-card"],
+html.dark [class*="walletCard"],
+html.dark [class*="rewards-card"],
+html.dark [class*="rewardsCard"] {
+  color: #1A1714 !important;
+}
+
+html.dark [class*="coin-card"] *,
+html.dark [class*="coinCard"] *,
+html.dark [class*="balance-card"] *,
+html.dark [class*="balanceCard"] *,
+html.dark [class*="wallet-card"] *,
+html.dark [class*="walletCard"] *,
+html.dark [class*="rewards-card"] *,
+html.dark [class*="rewardsCard"] * {
+  color: #1A1714 !important;
+}
+
+html.dark [class*="coin-card"] svg,
+html.dark [class*="coinCard"] svg,
+html.dark [class*="balance-card"] svg,
+html.dark [class*="balanceCard"] svg,
+html.dark [class*="wallet-card"] svg,
+html.dark [class*="walletCard"] svg,
+html.dark [class*="rewards-card"] svg,
+html.dark [class*="rewardsCard"] svg {
+  color: #92400E !important;
+  stroke: #92400E !important;
+  fill: none !important;
+}
+
+/*
+  NUCLEAR OPTION: If the card uses a hardcoded bg-gradient-to-*
+  combined with amber/yellow/orange Tailwind classes, the
+  combination class names below will catch it.
+  These target the exact Tailwind output class pattern.
+*/
+html.dark .bg-gradient-to-br.from-amber-100,
+html.dark .bg-gradient-to-r.from-amber-100,
+html.dark .bg-gradient-to-br.from-yellow-100,
+html.dark .bg-gradient-to-r.from-yellow-100,
+html.dark .bg-gradient-to-br.from-orange-100,
+html.dark .bg-gradient-to-r.from-orange-100,
+html.dark .bg-gradient-to-br.from-amber-200,
+html.dark .bg-gradient-to-r.from-amber-200 {
+  color: #1A1714 !important;
+}
+
+html.dark .bg-gradient-to-br.from-amber-100 *,
+html.dark .bg-gradient-to-r.from-amber-100 *,
+html.dark .bg-gradient-to-br.from-yellow-100 *,
+html.dark .bg-gradient-to-r.from-yellow-100 *,
+html.dark .bg-gradient-to-br.from-orange-100 *,
+html.dark .bg-gradient-to-r.from-orange-100 *,
+html.dark .bg-gradient-to-br.from-amber-200 *,
+html.dark .bg-gradient-to-r.from-amber-200 * {
+  color: #1A1714 !important;
+}
+
+html.dark .bg-gradient-to-br.from-amber-100 svg,
+html.dark .bg-gradient-to-r.from-amber-100 svg,
+html.dark .bg-gradient-to-br.from-yellow-100 svg,
+html.dark .bg-gradient-to-r.from-yellow-100 svg,
+html.dark .bg-gradient-to-br.from-amber-200 svg,
+html.dark .bg-gradient-to-r.from-amber-200 svg {
+  color: #92400E !important;
+  stroke: #92400E !important;
+  fill: none !important;
+}
+/* .yellow-card * {
+  color: #111 !important;
+} */
+ .dark .yellow-card {
+  color: #111; /* dark readable text */
+}
+
+.dark .yellow-card * {
+  color: #111 !important;
+}
+
+/* 🔥 LANGUAGE DROPDOWN DARK FIX */
