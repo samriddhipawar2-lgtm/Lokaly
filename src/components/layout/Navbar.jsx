@@ -175,14 +175,14 @@ export default function Navbar() {
               <CoinsWidget />
             </div>
           )}
-
-          <Link
-            to="/cart"
-            className="relative w-8 h-8 grid place-items-center rounded-full hover:bg-peach/60 text-ink shrink-0"
-            aria-label="Cart"
-          >
-            <HiOutlineShoppingBag className="text-base" />
-            {cartCount > 0 && (
+<Link
+  to="/cart"
+  className="relative w-8 h-8 grid place-items-center rounded-full 
+  hover:bg-peach/60 dark:hover:bg-white/10 
+  !text-ink dark:!text-white shrink-0"
+  aria-label="Cart"
+>
+<HiOutlineShoppingBag className="text-base text-ink dark:text-white" />            {cartCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 bg-coral text-white text-[9px] font-bold rounded-full w-4 h-4 grid place-items-center">
                 {cartCount}
               </span>

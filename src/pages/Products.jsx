@@ -89,7 +89,7 @@ export default function Products() {
             </p>
           </div>
           {/* Search */}
-          <div className="flex items-center gap-1.5 bg-white/70 rounded-full px-3 py-2 border border-ink/5 w-full md:w-72 focus-within:border-ink/20 transition">
+          <div className="flex items-center gap-1.5 bg-white/70 dark:bg-white/10 rounded-full px-3 py-2 border border-ink/5 dark:border-white/10 w-full md:w-72 focus-within:border-ink/20 dark:focus-within:border-white/20 transition">
             <HiOutlineMagnifyingGlass className="text-ink/50 text-sm shrink-0" />
             <input
               value={q}

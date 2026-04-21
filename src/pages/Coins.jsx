@@ -86,13 +86,15 @@ export default function Coins() {
             </div>
 
             {/* Balance */}
-            <div className="font-fraunces text-5xl md:text-6xl leading-none tracking-tight">
-              <CountUp to={balance} />
-              <span className="text-xl text-black/50 ml-2 font-jakarta font-semibold tracking-normal">
-                coins
-              </span>
-            </div>
+<div className="font-fraunces text-5xl md:text-6xl leading-none tracking-tight">
+<span className="text-black">
+  <CountUp to={balance} />
+</span>
 
+  <span className="text-xl text-black/60 ml-2 font-jakarta font-semibold tracking-normal">
+    coins
+  </span>
+</div>
             {/* Stats */}
             <div className="mt-5 flex items-center gap-6">
               

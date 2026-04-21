@@ -114,8 +114,11 @@ export default function ARTryOn() {
               animate={{ opacity: 0.85, y: 0 }}
               transition={{ type: "spring", stiffness: 240, damping: 18 }}
               style={{ top: active.top, width: active.width }}
-              className="absolute left-1/2 -translate-x-1/2 rounded-full bg-ink border-[6px] border-ink aspect-[3/1] pointer-events-none"
-            />
+              // className="absolute left-1/2 -translate-x-1/2 rounded-full bg-ink border-[6px] border-ink aspect-[3/1] pointer-events-none"
+className="absolute left-1/2 -translate-x-1/2 rounded-full 
+border-[3px] border-black/80 
+bg-black/10 backdrop-blur-sm 
+aspect-[3/1] pointer-events-none"            />
           )}
 
           {/* Bottom product badge */}

@@ -264,15 +264,22 @@ html.dark [class*="Card"] {
 
 html.dark main [class*="rounded-lg"],
 html.dark main [class*="rounded-xl"],
-html.dark main [class*="rounded-2xl"],
+/* html.dark main [class*="rounded-2xl"], */
+html.dark main [class*="rounded-2xl"]:not([class*="bg-gradient"]),
+
 html.dark main [class*="rounded-3xl"],
 html.dark section [class*="rounded-lg"],
 html.dark section [class*="rounded-xl"],
-html.dark section [class*="rounded-2xl"],
+/* html.dark section [class*="rounded-2xl"], */
+html.dark section [class*="rounded-2xl"]:not([class*="bg-gradient"]),
+
 html.dark section [class*="rounded-3xl"],
 html.dark article [class*="rounded-lg"],
 html.dark article [class*="rounded-xl"],
-html.dark article [class*="rounded-2xl"],
+/* html.dark article [class*="rounded-2xl"], */
+html.dark article [class*="rounded-2xl"]:not([class*="bg-gradient"]) {
+  background-color: var(--color-bg-surface) !important;
+}
 html.dark article [class*="rounded-3xl"] {
   background-color: var(--color-bg-surface) !important;
   border-color: var(--color-border) !important;
@@ -613,7 +620,9 @@ html.dark [class*="toast"],
 html.dark [class*="snackbar"],
 html.dark [class*="notification"],
 html.dark [role="alert"] {
-  background-color: var(--color-bg-overlay) !important;
+  /* background-color: var(--color-bg-overlay) !important; */
+  background-color: #ffffff !important;
+color: #000000 !important;
   border-color: var(--color-border) !important;
   color: var(--color-text-hi) !important;
   box-shadow: var(--shadow-lg) !important;
@@ -1003,8 +1012,155 @@ html.dark .bg-gradient-to-r.from-amber-200 svg {
   color: #111; /* dark readable text */
 }
 
-.dark .yellow-card * {
-  color: #111 !important;
+
+/* ─────────────────────────────────────────────────────────────
+   26. 🔥 LANGUAGE DROPDOWN DARK FIX
+   ─────────────────────────────────────────────────────────────
+   PROBLEM: The language selector dropdown (EN button in navbar)
+   shows each language option inside a white rounded-full pill
+   (bg-white / bg-gray-50 style). In dark mode these stay white,
+   creating bright white boxes on the dark dropdown background.
+
+   ROOT CAUSE: The dropdown container and each language item
+   likely uses bg-white, rounded-full, or similar light Tailwind
+   classes. Section 2 overrides bg-white → --color-bg-surface
+   but rounded-full items inside nav are sometimes excluded or
+   have higher specificity from inline styles.
+
+   SOLUTION: Target every plausible class/structure pattern the
+   language dropdown could use, with high-specificity selectors
+   that force dark backgrounds and light text on all items.
+   ───────────────────────────────────────────────────────────── */
+
+/* — Dropdown container — */
+html.dark [class*="lang-dropdown"],
+html.dark [class*="langDropdown"],
+html.dark [class*="language-dropdown"],
+html.dark [class*="languageDropdown"],
+html.dark [class*="lang-menu"],
+html.dark [class*="langMenu"],
+html.dark [class*="language-menu"],
+html.dark [class*="languageMenu"],
+html.dark [class*="lang-selector"],
+html.dark [class*="langSelector"],
+html.dark [class*="language-selector"],
+html.dark [class*="languageSelector"],
+html.dark [class*="lang-switcher"],
+html.dark [class*="langSwitcher"],
+html.dark [class*="language-switcher"],
+html.dark [class*="languageSwitcher"] {
+  background-color: var(--color-bg-surface) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  color: var(--color-text-hi) !important;
 }
 
-/* 🔥 LANGUAGE DROPDOWN DARK FIX */
+/* — Individual language option items (the white pill boxes) — */
+html.dark [class*="lang-dropdown"] [class*="rounded-full"],
+html.dark [class*="langDropdown"] [class*="rounded-full"],
+html.dark [class*="language-dropdown"] [class*="rounded-full"],
+html.dark [class*="languageDropdown"] [class*="rounded-full"],
+html.dark [class*="lang-menu"] [class*="rounded-full"],
+html.dark [class*="langMenu"] [class*="rounded-full"],
+html.dark [class*="language-menu"] [class*="rounded-full"],
+html.dark [class*="languageMenu"] [class*="rounded-full"],
+html.dark [class*="lang-selector"] [class*="rounded-full"],
+html.dark [class*="langSelector"] [class*="rounded-full"],
+html.dark [class*="language-selector"] [class*="rounded-full"],
+html.dark [class*="languageSelector"] [class*="rounded-full"],
+html.dark [class*="lang-switcher"] [class*="rounded-full"],
+html.dark [class*="langSwitcher"] [class*="rounded-full"],
+html.dark [class*="language-switcher"] [class*="rounded-full"],
+html.dark [class*="languageSwitcher"] [class*="rounded-full"],
+html.dark [class*="lang-item"],
+html.dark [class*="langItem"],
+html.dark [class*="language-item"],
+html.dark [class*="languageItem"],
+html.dark [class*="lang-option"],
+html.dark [class*="langOption"],
+html.dark [class*="language-option"],
+html.dark [class*="languageOption"] {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* Hover state for language items */
+html.dark [class*="lang-dropdown"] [class*="rounded-full"]:hover,
+html.dark [class*="langDropdown"] [class*="rounded-full"]:hover,
+html.dark [class*="language-dropdown"] [class*="rounded-full"]:hover,
+html.dark [class*="languageDropdown"] [class*="rounded-full"]:hover,
+html.dark [class*="lang-item"]:hover,
+html.dark [class*="langItem"]:hover,
+html.dark [class*="language-item"]:hover,
+html.dark [class*="languageItem"]:hover,
+html.dark [class*="lang-option"]:hover,
+html.dark [class*="langOption"]:hover,
+html.dark [class*="language-option"]:hover,
+html.dark [class*="languageOption"]:hover {
+  background-color: #ffffff !important;  /* white on hover */
+  color: #000000 !important;             /* black text for contrast */
+}
+
+/* Active / selected language item */
+html.dark [class*="lang-item"][class*="active"],
+html.dark [class*="langItem"][class*="active"],
+html.dark [class*="lang-option"][class*="active"],
+html.dark [class*="langOption"][class*="active"],
+html.dark [class*="lang-item"][aria-selected="true"],
+html.dark [class*="langItem"][aria-selected="true"],
+html.dark [class*="lang-option"][aria-selected="true"],
+html.dark [class*="langOption"][aria-selected="true"] {
+  background-color: var(--color-accent-dim) !important;
+  color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* ── NUCLEAR: any rounded-full pill sitting directly inside a
+   nav popover / floating panel that is NOT a status badge ── */
+html.dark nav [class*="absolute"] [class*="rounded-full"]:not([class*="animate"]):not([class*="w-1"]):not([class*="w-2"]):not([class*="h-1"]):not([class*="h-2"]),
+html.dark header [class*="absolute"] [class*="rounded-full"]:not([class*="animate"]):not([class*="w-1"]):not([class*="w-2"]):not([class*="h-1"]):not([class*="h-2"]) {
+  background-color: var(--color-bg-elevated) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* ── Also catch if the dropdown items use bg-white directly ── */
+html.dark nav [class*="absolute"] .bg-white,
+html.dark header [class*="absolute"] .bg-white,
+html.dark nav [class*="fixed"] .bg-white,
+html.dark header [class*="fixed"] .bg-white {
+  background-color: var(--color-bg-elevated) !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* ── Catch if items use bg-gray-50 / bg-gray-100 inside popover ── */
+html.dark nav [class*="absolute"] .bg-gray-50,
+html.dark nav [class*="absolute"] .bg-gray-100,
+html.dark header [class*="absolute"] .bg-gray-50,
+html.dark header [class*="absolute"] .bg-gray-100 {
+  background-color: var(--color-bg-elevated) !important;
+  color: var(--color-text-hi) !important;
+}
+
+/* ── Ensure text inside all nav popovers is always readable ── */
+html.dark nav [class*="absolute"] span,
+html.dark nav [class*="absolute"] p,
+html.dark nav [class*="absolute"] button,
+html.dark nav [class*="absolute"] a,
+html.dark header [class*="absolute"] span,
+html.dark header [class*="absolute"] p,
+html.dark header [class*="absolute"] button,
+html.dark header [class*="absolute"] a {
+  color: var(--color-text-hi) !important;
+}
+
+html.dark [class*="lang"]:hover,
+html.dark [class*="language"]:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.dark a[href="/cart"] svg {
+  color: white !important;
+}
